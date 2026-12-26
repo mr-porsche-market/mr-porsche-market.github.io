@@ -1,5 +1,5 @@
 const prefix='mr-porsche:'+self.registration.scope+':';
-const version=prefix+'1';
+const version=prefix+'4';
 const files=['./','./index.html','./manifest.webmanifest','./logo.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'].map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

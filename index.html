@@ -283,6 +283,7 @@ h1{text-transform:none}
       <a href="#rynki" data-t="rynki"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20M12 2q-10 10 0 20q10-10 0-20"/></svg>Rynki</a>
       <a href="#makro" data-t="makro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16v-6M12 16V4M19 16V7"/></svg>Makro</a>
       <a href="#wyniki" data-t="wyniki"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v17h18M6 14l5-6 4 3 6-7"/></svg>Wyniki</a>
+      <a href="#weekend" data-t="weekend"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Weekend</a>
       <a href="#insiderzy" data-t="insiderzy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 1 0 .1 0M4 21q0-8 8-8t8 8"/></svg>Insiderzy</a>
       <a href="#newsy" data-t="newsy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M7 9h10M7 13h10M7 17h5"/></svg>Newsy</a>
       <a href="#kalendarz" data-t="kalendarz"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M3 10h18M8 3v4M16 3v4"/></svg>Kalendarz</a>
@@ -352,6 +353,128 @@ h1{text-transform:none}
     <div class="card pad-l" id="capex"></div></div>
   </section>
 
+<section class="pane" id="weekend">
+<style>
+body:has(#weekend.on) :is(#macro,#notice,#cdown,#gen){display:none}
+#whead,.wrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#whead{margin:8px 0 20px}
+#whead h2{margin:7px 0 0}
+#weekend .card{padding:22px;min-width:0}
+#weekend small,#wstatus,#wfoot{color:var(--muted);font-size:13px}
+#weekend .wtag{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:bold}
+#wstatus{color:var(--accent)!important}#wprice{font-size:36px;font-weight:bold;letter-spacing:-1px}
+#wplot{margin:16px 0 8px;position:relative}
+#wplot svg{display:block;width:100%;touch-action:pan-y}
+#wplot text{font:12px Arial;fill:var(--muted)}
+#wplot .wlabel{fill:#101828;font-weight:bold}
+#wquotes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#wquotes div{border-radius:8px;font-size:12px;font-weight:600;padding:12px;background:var(--down-soft);color:var(--down)}
+#wquotes div+div{background:var(--up-soft);color:var(--up)}
+#wquotes b{display:block;font-size:20px;margin-top:3px}
+#wstats .wrow{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+#wstats h3{margin:0}
+#wbar{height:7px;border-radius:6px;margin:12px 0}
+#wfoot{line-height:1.55}
+#weekend summary{cursor:pointer;color:var(--accent);font-weight:bold}
+#weekend iframe{width:100%;height:720px;border:none;background:white;margin-top:12px}
+#weekend details.card{padding:16px 20px;margin:14px 0}
+#weekend .feature{grid-template-columns:minmax(0,1fr) 330px}
+@media(max-width:1040px){#weekend .feature{grid-template-columns:1fr}}
+@media(max-width:640px){#weekend .card{padding:14px}#wprice{font-size:30px}}
+
+#wgap{border:1px solid var(--line);border-left:4px solid var(--dir);background:var(--card);border-radius:12px;padding:17px 21px;margin-bottom:15px;display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:18px}
+#wgap strong{display:block;color:var(--dir);font-size:23px;margin-top:4px}
+#wreason{font-size:14px;line-height:1.55}
+@media(max-width:980px){#wgap{grid-template-columns:1fr;gap:8px}}
+</style>
+<div id="whead"><div><div class="wtag">IG &nbsp; / &nbsp; RYNEK WEEKENDOWY</div><h2>Weekend US Tech 100</h2></div>
+<div class="wrow"><button id="wrefresh" class="btn">↻ &nbsp; Odśwież</button><a class="btn" target="_blank" rel="noopener" id="wig" href="https://www.ig.com/en/indices/markets-indices/weekend-us-tech-100-e1">Wykres w IG ↗</a></div></div>
+<div id="wgap"><div><div class="wtag" id="wtag"></div><strong id="wdir"></strong></div><div id="wreason"></div></div>
+<div class="feature"><div class="card">
+<div class="wrow"><div><small>Cena środkowa · pkt</small><div id="wprice">—</div><b id="wdelta"></b></div>
+<div class="rng" id="wbuttons"><button data-h="1">1H</button><button data-h="4">4H</button><button data-h="12">12H</button><button data-h="48" class="on">Weekend</button></div></div>
+<div id="wplot"></div><div id="wstatus" role="status">Pobieranie odczytów IG…</div>
+</div><aside class="card" id="wstats"></aside></div>
+<details class="card" id="wdetails"><summary>Otwórz stronę IG z wykresem w tym panelu</summary>
+<p>Jeśli osadzony widok jest niedostępny, wybierz „Wykres w IG” u góry.</p></details>
+<p id="wfoot">IG ustala własne ceny weekendowe. To osobny rynek względem kontraktów NQ i MNQ. Wykres pokazuje średnią z cen SELL i BUY, a zmianę podaje IG. Godziny według czasu warszawskiego. Odczyty co ok. 5 minut w sobotę i niedzielę mogą być opóźnione.</p>
+<script>
+(()=>{
+const get=id=>document.getElementById('w'+id),demo=false,seed=[{"BID": 27888.1, "OFR": 27923.1, "HIG": 27957.9, "LOW": 27846.3, "CPC": -0.12, "CPT": -34.8, "t": 1798311310394, "long": 47}];
+let rows=seed,h=48,failed=false,busy=false;
+const fmt=(x,n=1)=>x.toLocaleString('pl-PL',{minimumFractionDigits:n,maximumFractionDigits:n}),mid=r=>(r.BID+r.OFR)/2,
+clock=(t,day=false)=>new Date(t).toLocaleString('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',...(day?{day:'2-digit',month:'2-digit',year:'numeric'}:{})});
+
+function gap(){
+ const r=rows.at(-1);
+ const stale=!demo&&(failed||rows===seed||Date.now()-r.t>900000||Date.now()<r.t||![0,6].includes(new Date().getUTCDay()));
+ const dir=stale?0:Math.sign(r.CPT);
+ get('gap').style.setProperty('--dir',dir>0?'var(--up)':dir<0?'var(--down)':'var(--accent)');
+ get('tag').textContent=(demo?'DEMO · ':'')+'SCENARIUSZ NQ';
+ get('dir').textContent=stale?'Brak świeżych danych':dir>0?'↗ Możliwy GAP UP':dir<0?'↘ Możliwy GAP DOWN':'Brak kierunku';
+ get('reason').textContent=stale?'Czekamy na aktualny odczyt weekendowy z IG. Wykres pokazuje ostatni zapis.':
+ 'Zmiana IG '+(r.CPT>0?'+':'')+fmt(r.CPT)+' pkt ('+(r.CPC>0?'+':'')+fmt(r.CPC,2)+'%). '+(dir?'Kierunek wynika ze znaku zmiany IG. Lukę na NQ potwierdzi dopiero otwarcie.':'IG pokazuje zerową zmianę.');
+}
+function draw(){
+ gap();
+ const r=rows.at(-1),up=r.CPT>=0,sign=up?'+':'',long=r.long;
+ get('price').textContent=fmt(mid(r),2);
+ get('delta').style.color=up?'var(--up)':'var(--down)';
+ get('delta').textContent=sign+fmt(r.CPT)+' pkt  ('+sign+fmt(r.CPC,2)+'%)';
+ get('status').textContent=demo?'●  DEMO  ·  Dane przykładowe  ·  Godziny w Warszawie':
+ (rows===seed?'Archiwum':Date.now()-r.t>900000?'Odczyt archiwalny':'Ostatni odczyt')+' · '+clock(r.t,true)+(failed?' · Brak połączenia z historią IG':'');
+ get('stats').innerHTML=`<h3>Notowania IG</h3><div id="wquotes"><div>SELL<b>${fmt(r.BID)}</b></div><div>BUY<b>${fmt(r.OFR)}</b></div></div>`+
+ [['Spread (BUY − SELL)',r.OFR-r.BID],['Maksimum',r.HIG],['Minimum',r.LOW],['Zakres',r.HIG-r.LOW]].map(([k,v])=>`<div class="wrow"><small>${k}</small><b>${fmt(v)}${['Spread (BUY − SELL)','Zakres'].includes(k)?' pkt':''}</b></div>`).join('')+
+ '<h3 style="margin-top:22px">Sentyment klientów IG</h3>'+(long==null?'Brak danych':`<div id="wbar" style="background:linear-gradient(to right,var(--up) ${long}%,var(--down) ${long}%)"></div><div class="wrow" style="border:0;padding:0"><b style="color:var(--up)">Long ${long}%</b><b style="color:var(--down)">Short ${100-long}%</b></div>`);
+ const data=rows.filter(x=>x.t>=r.t-h*3600000),plot=get('plot'),W=Math.max(280,plot.clientWidth),H=W<480?235:274,R=W-74,B=H-31;
+ const prices=data.map(mid),min=Math.min(...prices),max=Math.max(...prices),pad=Math.max(2,(max-min)*.12),lo=min-pad,hi=max+pad;
+ const X=t=>8+(R-8)*(t-data[0].t)/(r.t-data[0].t||1),Y=v=>14+(B-14)*(hi-v)/(hi-lo),last=Y(mid(r)),gold='var(--accent)';
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cena środkowa Weekend US Tech 100"><defs><linearGradient id="wfill" x2="0" y2="1"><stop stop-color="${gold}" stop-opacity=".29"/><stop offset="1" stop-color="${gold}" stop-opacity="0"/></linearGradient></defs>`;
+ for(let i=0;i<6;i++){
+ const v=hi-(hi-lo)*i/5,y=Y(v);
+ svg+=`<path d="M8 ${y}H${R}" stroke="var(--line)"/>`+(Math.abs(y-last)>19?`<text x="${R+8}" y="${y+4}">${fmt(v)}</text>`:'');
+ }
+ const ticks=data.length===1?1:Math.min(data.length,W<480?4:7);
+ for(let i=0;i<ticks;i++){
+ const t=data[0].t+(r.t-data[0].t)*i/(ticks-1||1),x=X(t);
+ svg+=`<path d="M${x} 14V${B}" stroke="var(--line)" stroke-dasharray="3 5"/><text x="${x}" text-anchor="${i?'middle':'start'}" y="${H-7}">${clock(t)}</text>`;
+ }
+ let groups=[];
+ data.forEach((v,i)=>{if(!i||v.t-data[i-1].t>1800000)groups.push([]);groups.at(-1).push(v)});
+ for(const g of groups){
+ const d='M'+g.map(v=>X(v.t)+' '+Y(mid(v))).join('L');
+ svg+=`<path d="${d}V${B}H${X(g[0].t)}Z" fill="url(#wfill)"/><path d="${d}" stroke="${gold}" stroke-width="2.2" fill="none" stroke-linejoin="round"/>`;
+ if(g.length===1)svg+=`<circle cx="${X(g[0].t)}" cy="${Y(mid(g[0]))}" r="3" fill="${gold}"/>`;
+ }
+ plot.innerHTML=svg+`<path d="M8 ${last}H${R}" stroke="${gold}" stroke-dasharray="4 4" opacity=".6"/><circle cx="${X(r.t)}" cy="${last}" r="4" fill="${gold}"/><rect x="${R}" y="${last-11}" width="74" height="22" rx="4" fill="#e5bb48"/><text class="wlabel" x="${R+37}" text-anchor="middle" y="${last+4}">${fmt(mid(r),2)}</text><g id="wcursor"></g></svg>`+(data.length===1?'<small>Jeden odczyt. Linia pojawi się po kolejnym pomiarze.</small>':'');
+ plot.onpointermove=e=>{
+ const x=e.clientX-plot.getBoundingClientRect().left,v=data.reduce((a,b)=>Math.abs(X(a.t)-x)<Math.abs(X(b.t)-x)?a:b),left=Math.max(0,Math.min(W-150,X(v.t)-75));
+ get('cursor').innerHTML=`<path d="M${X(v.t)} 0V${B}" stroke="var(--muted)"/><circle cx="${X(v.t)}" cy="${Y(mid(v))}" r="4" fill="${gold}"/><rect x="${left}" y="0" width="150" height="26" fill="var(--bg)" rx="5"/><text x="${left+10}" y="17">${clock(v.t)} · ${fmt(mid(v),2)}</text>`;
+ };
+ plot.onpointerleave=()=>get('cursor').replaceChildren();
+}
+async function refresh(){
+ if(location.hash!=='#weekend'||document.hidden||busy)return;
+ draw();if(demo)return;
+ busy=true;get('refresh').disabled=true;
+ try{
+ const res=await fetch('https://raw.githubusercontent.com/mr-porsche-market/mr-porsche-market.github.io/ig-data/weekend.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+ const list=await res.json();
+ if(!res.ok||!Array.isArray(list)||!list.length||!list.every(v=>['BID','OFR','HIG','LOW','CPC','CPT','t'].every(k=>Number.isFinite(v[k]))&&(v.long===null||Number.isInteger(v.long)))||list.at(-1).t<rows.at(-1).t)throw Error();
+ rows=list;failed=false;
+ }catch{failed=true}
+ busy=false;get('refresh').disabled=false;draw();
+}
+get('buttons').onclick=e=>{if(!e.target.dataset.h)return;h=+e.target.dataset.h;get('buttons').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));draw()};
+get('details').ontoggle=()=>{if(get('details').open&&!get('details').querySelector('iframe')){
+ const frame=document.createElement('iframe');frame.title='IG Weekend US Tech 100';frame.src=get('ig').href;get('details').append(frame)}};
+get('refresh').onclick=refresh;if(demo)get('refresh').style.display="none";
+addEventListener('hashchange',refresh);document.addEventListener('visibilitychange',refresh);
+new ResizeObserver(()=>{if(get('plot').clientWidth)draw()}).observe(get('plot'));
+setInterval(refresh,60000);setTimeout(()=>{if(location.hash==="#weekend")window.scrollTo(0,0);refresh()},100);
+})();
+</script>
+</section>
   <section class="pane" id="insiderzy">
     <div class="kicker"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.8 3 2.5 3.5 5.2"/></svg></span>06 / Insiderzy</div><h2>Transakcje insiderów</h2>
     <p class="lead">Formularze SEC Form 4 z ostatnich 90 dni. Pokazano transakcje rynkowe (kupno/sprzedaż); pozostałe typy po przełączeniu filtra.</p>
